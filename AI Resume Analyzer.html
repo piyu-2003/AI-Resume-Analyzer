@@ -1,0 +1,192 @@
+<!-- index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Resume Analyzer</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#f4f4f4;
+    }
+
+    .container{
+      width:90%;
+      max-width:900px;
+      margin:50px auto;
+      background:white;
+      padding:40px;
+      border-radius:10px;
+      box-shadow:0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h1{
+      text-align:center;
+      margin-bottom:20px;
+      color:#333;
+    }
+
+    p{
+      text-align:center;
+      margin-bottom:30px;
+      color:#555;
+    }
+
+    .upload-box{
+      border:2px dashed #888;
+      padding:40px;
+      text-align:center;
+      border-radius:10px;
+      background:#fafafa;
+    }
+
+    input[type="file"]{
+      margin-top:20px;
+    }
+
+    button{
+      margin-top:20px;
+      padding:12px 25px;
+      background:#007bff;
+      color:white;
+      border:none;
+      border-radius:5px;
+      cursor:pointer;
+      font-size:16px;
+    }
+
+    button:hover{
+      background:#0056b3;
+    }
+
+    .result{
+      margin-top:40px;
+      display:none;
+    }
+
+    .card{
+      background:#f9f9f9;
+      padding:20px;
+      border-radius:8px;
+      margin-bottom:20px;
+      border-left:5px solid #007bff;
+    }
+
+    .score{
+      font-size:40px;
+      color:green;
+      font-weight:bold;
+      text-align:center;
+    }
+
+    ul{
+      margin-top:10px;
+      padding-left:20px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>AI Resume Analyzer</h1>
+
+    <p>
+      Upload your resume and get ATS score, skill analysis,
+      and improvement suggestions.
+    </p>
+
+    <div class="upload-box">
+      <h2>Upload Resume</h2>
+
+      <input type="file" id="resumeFile">
+
+      <br>
+
+      <button onclick="analyzeResume()">
+        Analyze Resume
+      </button>
+    </div>
+
+    <div class="result" id="resultSection">
+
+      <div class="card">
+        <h2>ATS Score</h2>
+
+        <div class="score">85%</div>
+      </div>
+
+      <div class="card">
+        <h2>Detected Skills</h2>
+
+        <ul>
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+          <li>Python</li>
+          <li>GitHub</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Missing Skills</h2>
+
+        <ul>
+          <li>React.js</li>
+          <li>Node.js</li>
+          <li>MongoDB</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>AI Suggestions</h2>
+
+        <ul>
+          <li>Add more technical projects.</li>
+          <li>Improve resume formatting.</li>
+          <li>Add GitHub and LinkedIn links.</li>
+          <li>Include internship experience clearly.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Recommended Internship Roles</h2>
+
+        <ul>
+          <li>Frontend Developer Intern</li>
+          <li>Python Developer Intern</li>
+          <li>Full Stack Developer Intern</li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function analyzeResume(){
+
+      let file = document.getElementById("resumeFile").files[0];
+
+      if(!file){
+        alert("Please upload a resume.");
+        return;
+      }
+
+      document.getElementById("resultSection").style.display = "block";
+    }
+
+  </script>
+
+</body>
+</html>
